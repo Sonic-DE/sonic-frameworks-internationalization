@@ -28,3 +28,4 @@ doc-gen/
 /cmake-build*
 .cache
 .ccls-cache
+.qmlls.ini
