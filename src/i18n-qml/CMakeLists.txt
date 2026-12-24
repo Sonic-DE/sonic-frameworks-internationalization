@@ -17,14 +17,6 @@ target_sources(KF6I18nQml PRIVATE
     localizedcontext.cpp
 )
 
-ecm_qt_declare_logging_category(KF6I18nQml
-    HEADER ki18n_qml_logging.h
-    IDENTIFIER KI18N
-    CATEGORY_NAME kf.i18n.qml
-    DESCRIPTION "KI18n QML Integration"
-    EXPORT KI18N
-)
-
 ecm_generate_export_header(KF6I18nQml
     BASE_NAME KI18nQml
     GROUP_BASE_NAME KF
@@ -54,6 +46,7 @@ target_link_libraries(KF6I18nQml
     PRIVATE
         KF6I18n
         Qt6::Qml
+        Sonic::Logging
 )
 
 ecm_generate_headers(KI18n_CamelCase_HEADERS

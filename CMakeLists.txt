@@ -46,6 +46,7 @@ set(EXCLUDE_DEPRECATED_BEFORE_AND_AT 0 CACHE STRING "Control the range of deprec
 option(BUILD_WITH_QML "Build with support for scripted translations (recommended)" ON)
 if(BUILD_WITH_QML)
     find_package(Qt6Qml ${REQUIRED_QT_VERSION} CONFIG REQUIRED)
+    find_package(SonicLogging ${KF_VERSION} CONFIG REQUIRED)
 endif()
 
 find_package(LibIntl)

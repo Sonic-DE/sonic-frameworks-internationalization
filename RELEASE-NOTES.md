@@ -2,6 +2,10 @@
 
 Sonic Frameworks Internationalization lets SonicDE apps speak your language and show dates, numbers and currencies the way you expect.
 
+## Unreleased
+
+- Behind the scenes: translated QML apps now write their translation warnings to the SonicDE log.
+
 ## 6.31.0 (2026-10-20)
 
 No SonicDE-specific changes in this release; it brings the package up to date with upstream.
