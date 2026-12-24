@@ -15,8 +15,9 @@
 #include <QQmlContext>
 #include <QQmlEngine>
 #include <QThread>
+#include <Sonic/Logging/Logging>
 
-#include "ki18n_qml_logging.h"
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.internationalization.qml")
 
 namespace
 {
@@ -45,7 +46,7 @@ public:
 
         if (!engines.contains(engine)) {
             engines.push_back(engine);
-            qCDebug(KI18N) << "registered engine" << engine << "engines:" << engines;
+            sonicDebug() << "registered engine" << engine << "engines:" << engines;
         }
     }
 
@@ -58,7 +59,7 @@ public:
                 return !engine;
             });
             for (const auto &engine : std::as_const(engines)) {
-                qCDebug(KI18N) << "triggering binding reevaluation for engine" << engine;
+                sonicDebug() << "triggering binding reevaluation for engine" << engine;
                 // run this deferred so we can be sure other things have reacted, such as KLocalizedString
                 // having updated its internal caches
                 QMetaObject::invokeMethod(engine, &QQmlEngine::retranslate, Qt::QueuedConnection);
@@ -87,7 +88,7 @@ void KLocalizedQmlContextPrivate::markCurrentFunctionAsTranslationBinding(const 
     if (auto engine = qmlEngine(q); engine) {
         engine->markCurrentFunctionAsTranslationBinding();
     } else {
-        qCDebug(KI18N) << "No QML engine available, KLocalizedQmlContext not properly set up?";
+        sonicDebug() << "No QML engine available, KLocalizedQmlContext not properly set up?";
     }
 }
 
@@ -140,7 +141,7 @@ static void subsVariant(KLocalizedString &trMessage, const QVariant &value)
             trMessage = trMessage.subs(value.toString());
         } else {
             trMessage = trMessage.subs(QStringLiteral("???"));
-            qCWarning(KI18N) << "couldn't convert" << value << "to translate";
+            sonicWarning() << "couldn't convert" << value << "to translate";
         }
     }
 }
@@ -207,7 +208,7 @@ QString KLocalizedQmlContext::i18n(const QString &message,
                                    const QVariant &param10) const
 {
     if (message.isEmpty()) {
-        qCWarning(KI18N) << "i18n() needs at least one parameter";
+        sonicWarning() << "i18n() needs at least one parameter";
         return QString();
     }
 
@@ -238,7 +239,7 @@ QString KLocalizedQmlContext::i18nc(const QString &context,
                                     const QVariant &param10) const
 {
     if (context.isEmpty() || message.isEmpty()) {
-        qCWarning(KI18N).noquote().nospace() << "i18nc(\"" << context << message << "\") needs at least two arguments";
+        sonicWarning().noquote().nospace() << "i18nc(\"" << context << message << "\") needs at least two arguments";
         return QString();
     }
 
@@ -269,7 +270,7 @@ QString KLocalizedQmlContext::i18np(const QString &singular,
                                     const QVariant &param10) const
 {
     if (singular.isEmpty() || plural.isEmpty()) {
-        qCWarning(KI18N).noquote().nospace() << "i18np(\"" << singular << plural << "\") needs at least two arguments";
+        sonicWarning().noquote().nospace() << "i18np(\"" << singular << plural << "\") needs at least two arguments";
         return QString();
     }
 
@@ -302,7 +303,7 @@ QString KLocalizedQmlContext::i18ncp(const QString &context,
                                      const QVariant &param10) const
 {
     if (context.isEmpty() || singular.isEmpty() || plural.isEmpty()) {
-        qCWarning(KI18N) << "i18ncp() needs at least three arguments";
+        sonicWarning() << "i18ncp() needs at least three arguments";
         return QString();
     }
 
@@ -335,7 +336,7 @@ QString KLocalizedQmlContext::i18nd(const QString &domain,
                                     const QVariant &param10) const
 {
     if (domain.isEmpty() || message.isEmpty()) {
-        qCWarning(KI18N).noquote().nospace() << "i18nd(\"" << domain << message << "\") needs at least two parameters";
+        sonicWarning().noquote().nospace() << "i18nd(\"" << domain << message << "\") needs at least two parameters";
         return QString();
     }
 
@@ -362,7 +363,7 @@ QString KLocalizedQmlContext::i18ndc(const QString &domain,
                                      const QVariant &param10) const
 {
     if (domain.isEmpty() || context.isEmpty() || message.isEmpty()) {
-        qCWarning(KI18N) << "i18ndc() needs at least three arguments";
+        sonicWarning() << "i18ndc() needs at least three arguments";
         return QString();
     }
 
@@ -389,7 +390,7 @@ QString KLocalizedQmlContext::i18ndp(const QString &domain,
                                      const QVariant &param10) const
 {
     if (domain.isEmpty() || singular.isEmpty() || plural.isEmpty()) {
-        qCWarning(KI18N) << "i18ndp() needs at least three arguments";
+        sonicWarning() << "i18ndp() needs at least three arguments";
         return QString();
     }
 
@@ -418,7 +419,7 @@ QString KLocalizedQmlContext::i18ndcp(const QString &domain,
                                       const QVariant &param10) const
 {
     if (domain.isEmpty() || context.isEmpty() || singular.isEmpty() || plural.isEmpty()) {
-        qCWarning(KI18N) << "i18ndcp() needs at least four arguments";
+        sonicWarning() << "i18ndcp() needs at least four arguments";
         return QString();
     }
 
@@ -447,7 +448,7 @@ QString KLocalizedQmlContext::xi18n(const QString &message,
                                     const QVariant &param10) const
 {
     if (message.isEmpty()) {
-        qCWarning(KI18N) << "xi18n() needs at least one parameter";
+        sonicWarning() << "xi18n() needs at least one parameter";
         return QString();
     }
 
@@ -478,7 +479,7 @@ QString KLocalizedQmlContext::xi18nc(const QString &context,
                                      const QVariant &param10) const
 {
     if (context.isEmpty() || message.isEmpty()) {
-        qCWarning(KI18N).noquote().nospace() << "xi18nc(\"" << context << message << "\") needs at least two arguments";
+        sonicWarning().noquote().nospace() << "xi18nc(\"" << context << message << "\") needs at least two arguments";
         return QString();
     }
 
@@ -509,7 +510,7 @@ QString KLocalizedQmlContext::xi18np(const QString &singular,
                                      const QVariant &param10) const
 {
     if (singular.isEmpty() || plural.isEmpty()) {
-        qCWarning(KI18N).noquote().nospace() << "xi18np(\"" << singular << plural << "\") needs at least two arguments";
+        sonicWarning().noquote().nospace() << "xi18np(\"" << singular << plural << "\") needs at least two arguments";
         return QString();
     }
 
@@ -542,7 +543,7 @@ QString KLocalizedQmlContext::xi18ncp(const QString &context,
                                       const QVariant &param10) const
 {
     if (context.isEmpty() || singular.isEmpty() || plural.isEmpty()) {
-        qCWarning(KI18N) << "xi18ncp() needs at least three arguments";
+        sonicWarning() << "xi18ncp() needs at least three arguments";
         return QString();
     }
 
@@ -575,7 +576,7 @@ QString KLocalizedQmlContext::xi18nd(const QString &domain,
                                      const QVariant &param10) const
 {
     if (domain.isEmpty() || message.isEmpty()) {
-        qCWarning(KI18N).noquote().nospace() << "xi18nd(\"" << domain << message << "\") needs at least two parameters";
+        sonicWarning().noquote().nospace() << "xi18nd(\"" << domain << message << "\") needs at least two parameters";
         return QString();
     }
 
@@ -602,7 +603,7 @@ QString KLocalizedQmlContext::xi18ndc(const QString &domain,
                                       const QVariant &param10) const
 {
     if (domain.isEmpty() || context.isEmpty() || message.isEmpty()) {
-        qCWarning(KI18N) << "x18ndc() needs at least three arguments";
+        sonicWarning() << "x18ndc() needs at least three arguments";
         return QString();
     }
 
@@ -629,7 +630,7 @@ QString KLocalizedQmlContext::xi18ndp(const QString &domain,
                                       const QVariant &param10) const
 {
     if (domain.isEmpty() || singular.isEmpty() || plural.isEmpty()) {
-        qCWarning(KI18N) << "xi18ndp() needs at least three arguments";
+        sonicWarning() << "xi18ndp() needs at least three arguments";
         return QString();
     }
 
@@ -658,7 +659,7 @@ QString KLocalizedQmlContext::xi18ndcp(const QString &domain,
                                        const QVariant &param10) const
 {
     if (domain.isEmpty() || context.isEmpty() || singular.isEmpty() || plural.isEmpty()) {
-        qCWarning(KI18N) << "xi18ndcp() needs at least four arguments";
+        sonicWarning() << "xi18ndcp() needs at least four arguments";
         return QString();
     }
 
